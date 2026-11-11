@@ -110,12 +110,12 @@ application:
     purge: "95"
   lnms:
     pollerModules:
-      nac: false
-      isis: false
-      xdsl: false
-      slas: false
-      arp-table: false
-      port-security: false
+      nac:
+      isis:
+      xdsl:
+      slas:
+      arp-table:
+      port-security:
     services:
       enable: false
     graphs:

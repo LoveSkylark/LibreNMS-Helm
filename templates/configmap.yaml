@@ -29,7 +29,9 @@ data:
   CACHE_DRIVER:         {{ .Values.redis.lnms.cacheDriver | quote }}
   SESSION_DRIVER:       {{ .Values.redis.lnms.sessionDriver | quote }}
 {{- range $module, $enabled := .Values.application.lnms.pollerModules }}
+{{- if ne $enabled nil }}
   POLLER_MODULES_{{ $module | upper | replace "-" "_" }}: {{ $enabled | quote }}
+{{- end }}
 {{- end }}
 {{- range $entry := .Values.application.env }}
 {{- $parts := regexSplit "=" $entry 2 }}
