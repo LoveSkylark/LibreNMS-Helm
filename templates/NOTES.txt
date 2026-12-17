@@ -8,3 +8,8 @@ Oxidized:       http://{{ .Values.oxidized.host.FQDN }}
 SmokePing:      http://{{ .Values.smokeping.host.FQDN }}
 
 Data located at {{ .Values.storage.path }}{{ .Release.Name }}
+{{- if hasKey .Values.application "SNMPcommunity" }}
+
+WARNING: application.SNMPcommunity is no longer applied. Configure SNMP secrets
+in LibreNMS and select default credentials under Global Settings > Poller > SNMP.
+{{- end }}

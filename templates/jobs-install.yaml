@@ -25,7 +25,6 @@ spec:
 {{- end }}
             su librenms -s /bin/sh -c "true" >/dev/null 2>&1 || true
             lnms config:set device_display_default    '{{ "{{" }} $sysName_fallback }}'
-            lnms config:set snmp.community            '{{ .Values.application.SNMPcommunity | toJson }}'
             lnms config:set webui.graph_type          {{ .Values.application.lnms.graphs.type | quote }}
             lnms config:set webui.dynamic_graphs      {{ .Values.application.lnms.graphs.dynamic | quote }}
             lnms config:set enable_syslog             {{ .Values.application.syslogng.enable | quote }}
@@ -105,7 +104,7 @@ spec:
 {{- if .Values.application.jobsInstall.debug }}
             echo "=== LibreNMS config verification ==="
             lnms config:get device_display_default || true
-            lnms config:get snmp.community || true
+            lnms config:get snmp.default_credentials || true
 {{- if and .Values.saml.enable (ne .Values.saml.provider "") }}
             lnms config:get auth.socialite || true
 {{- end }}

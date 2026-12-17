@@ -50,6 +50,20 @@ When prompted, set these values first:
 
 Save in the editor with `a`, then `Esc`, then `:wq`.
 
+## SNMP Credentials
+
+LibreNMS stores SNMP credentials as encrypted secrets. Create SNMP v1/v2c or
+v3 secrets under **Settings (gear menu) > Secrets**, then select the default
+credentials under **Global Settings > Poller > SNMP** for discovery.
+All pollers must use the same `APP_KEY` to decrypt these secrets.
+See the [LibreNMS auto-discovery documentation](https://docs.librenms.org/Extensions/Auto-Discovery/).
+
+The former `application.SNMPcommunity` Helm value is no longer applied. Remove
+it from existing values files and verify the default credentials in LibreNMS
+after upgrading. LibreNMS migrates legacy database credentials during its
+upgrade; values only present in a Helm values file must be added as secrets.
+The chart does not delete existing credentials or old Helm release history.
+
 ## HTTPS And TLS Options
 
 Use one of these TLS modes. The main LibreNMS chart now manages the application-layer cert-manager resources when TLS automation is enabled.
